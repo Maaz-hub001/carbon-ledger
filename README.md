@@ -21,7 +21,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the technical design and 
 - **Quick logging** across four categories (commute, food, home energy, purchases) with India-context activity presets and a live kg CO₂e estimate as you type.
 - **A visible daily ledger** — running total, a fill-bar against a daily budget, and a same-day comparison vs. yesterday.
 - **7-day history** with a bar chart and full entry log.
-- **AI-personalized insight** — sends your real 7-day log to Claude, which returns a specific pattern it noticed, why it's happening, and one concrete action sized to *your* habits, with an estimated weekly saving.
+- **AI-personalized insight** — analyzes your real 7-day log and returns a specific pattern it noticed, why it's happening, and one concrete action sized to *your* habits, with an estimated weekly saving. Uses Claude via a serverless proxy when an `ANTHROPIC_API_KEY` is configured; **falls back automatically to a local, rule-based analysis of your own data when no key is set**, so the feature works fully on a free deployment with zero ongoing cost. The UI labels which mode produced a given insight — it never claims local analysis is the AI.
 - **No backend required.** Entries persist in `localStorage`; the only network call is the insight request.
 
 ## Deployment
@@ -73,7 +73,8 @@ node --test tests/*.test.js
 │   ├── storage.js            # localStorage wrapper with validation
 │   ├── demoData.js           # first-run seed data
 │   ├── ui.js                 # DOM rendering (textContent only, no innerHTML)
-│   └── aiInsight.js          # calls /api/insight, validates response shape
+│   ├── aiInsight.js          # calls /api/insight, validates response shape
+│   └── localInsight.js       # free, on-device fallback insight engine (no API key needed)
 ├── api/
 │   └── insight.js            # Vercel serverless function — holds the real API key, proxies to Anthropic
 ├── tests/

@@ -113,6 +113,18 @@ export class InsightError extends Error {
 }
 
 /**
+ * Thrown specifically when the backend reports that no API key is
+ * configured. app.js treats this as expected (not a bug) and falls back
+ * to the local rule-based insight engine instead of showing an error.
+ */
+export class NotConfiguredError extends InsightError {
+  constructor(message) {
+    super(message);
+    this.name = 'NotConfiguredError';
+  }
+}
+
+/**
  * Extracts a usable error message from a failed proxy response, falling
  * back to a generic message if the body isn't the expected JSON shape.
  * @param {Response} response
@@ -155,6 +167,9 @@ export async function fetchInsight(entries) {
 
   if (!response.ok) {
     const message = await extractErrorMessage(response);
+    if (response.status === 503) {
+      throw new NotConfiguredError(message);
+    }
     throw new InsightError(message);
   }
 

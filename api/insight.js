@@ -28,8 +28,11 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
-    console.error('ANTHROPIC_API_KEY is not set in the environment.');
-    return res.status(500).json({ error: 'Server is not configured for AI insights.' });
+    // 503 (not 500) so the frontend can distinguish "not configured yet"
+    // from a real server bug and fall back to the local insight engine
+    // instead of showing an error message. See js/aiInsight.js (NotConfiguredError)
+    // and js/app.js (handleGenerateInsight).
+    return res.status(503).json({ error: 'AI advisor is not configured on this deployment.' });
   }
 
   const { entries } = req.body || {};

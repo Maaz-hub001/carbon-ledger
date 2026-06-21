@@ -8,7 +8,8 @@ import { calculateEmission, isValidCategory } from './emissionFactors.js';
 import { loadEntries, saveEntries } from './storage.js';
 import { generateDemoEntries } from './demoData.js';
 import { isToday, filterLastNDays } from './dateUtils.js';
-import { fetchInsight, InsightError } from './aiInsight.js';
+import { fetchInsight, InsightError, NotConfiguredError } from './aiInsight.js';
+import { generateLocalInsight } from './localInsight.js';
 import * as ui from './ui.js';
 
 const state = {
@@ -185,14 +186,22 @@ async function handleGenerateInsight() {
 
   try {
     const insight = await fetchInsight(last7Days);
-    ui.renderInsightResult(dom.insightContainer, insight);
+    ui.renderInsightResult(dom.insightContainer, insight, { mode: 'ai' });
   } catch (err) {
-    const message =
-      err instanceof InsightError
-        ? 'Something went wrong reaching the AI advisor. Try again in a moment.'
-        : 'An unexpected error occurred. Try again in a moment.';
-    ui.renderInsightError(dom.insightContainer, message);
-    console.error(err);
+    if (err instanceof NotConfiguredError) {
+      // Expected on a free deployment with no ANTHROPIC_API_KEY set.
+      // Fall back to the local rule-based engine rather than showing an
+      // error — the feature should still feel complete to the user.
+      const localInsight = generateLocalInsight(last7Days);
+      ui.renderInsightResult(dom.insightContainer, localInsight, { mode: 'local' });
+    } else {
+      const message =
+        err instanceof InsightError
+          ? 'Something went wrong reaching the AI advisor. Try again in a moment.'
+          : 'An unexpected error occurred. Try again in a moment.';
+      ui.renderInsightError(dom.insightContainer, message);
+      console.error(err);
+    }
   } finally {
     dom.generateInsightBtn.disabled = false;
   }

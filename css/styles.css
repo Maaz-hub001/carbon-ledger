@@ -539,6 +539,18 @@ input:focus {
   color: var(--terracotta);
 }
 
+.mode-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+  background: var(--sage);
+  color: var(--paper);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 4px;
+}
+
 .insight-text {
   font-family: 'Fraunces', serif;
   font-size: 17px;

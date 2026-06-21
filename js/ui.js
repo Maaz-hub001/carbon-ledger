@@ -300,11 +300,18 @@ export function renderInsightError(containerEl, message) {
   containerEl.appendChild(card);
 }
 
-export function renderInsightResult(containerEl, insight) {
+export function renderInsightResult(containerEl, insight, { mode = 'ai' } = {}) {
   clearElement(containerEl);
 
   const patternCard = el('div', { className: 'insight-card' });
-  patternCard.appendChild(el('div', { className: 'insight-label', text: "this week's pattern" }));
+  const patternLabel = el('div', { className: 'insight-label' });
+  patternLabel.appendChild(document.createTextNode("this week's pattern"));
+  if (mode === 'local') {
+    patternLabel.appendChild(
+      el('span', { className: 'mode-badge', text: 'on-device analysis', attrs: { title: 'Generated locally from your data — no AI API configured on this deployment.' } })
+    );
+  }
+  patternCard.appendChild(patternLabel);
   patternCard.appendChild(el('div', { className: 'insight-text', text: insight.headline }));
   patternCard.appendChild(el('div', { className: 'insight-text small', text: insight.detail }));
 
