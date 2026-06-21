@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Carbon Ledger — log daily activities, track your carbon footprint, and get AI-personalized insights based on your real habits.">
+  <title>The Carbon Ledger — daily carbon footprint tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="visually-hidden" href="#main-content">Skip to main content</a>
+
+<div class="app">
+
+  <header class="masthead">
+    <div class="masthead-title">the <em>carbon</em> ledger</div>
+    <div class="masthead-date" id="todayDate" aria-live="polite">—</div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="ledger-total" aria-label="Today's carbon footprint summary">
+      <div class="lt-row">
+        <div>
+          <div class="lt-label" id="todayTotalLabel">Today's account</div>
+          <div class="lt-figure" role="status" aria-live="polite" aria-labelledby="todayTotalLabel">
+            <span id="todayTotal">0.0</span><span class="unit">kg CO₂e</span>
+          </div>
+          <div class="lt-context" id="lt-context-text">No entries logged yet today.</div>
+        </div>
+        <div class="lt-sub">
+          <span class="lt-delta down" id="ltDelta">— vs. yesterday</span>
+        </div>
+      </div>
+
+      <div
+        class="ledger-bar-track"
+        role="progressbar"
+        aria-label="Today's footprint as a share of daily budget"
+        aria-valuemin="0"
+        aria-valuemax="16"
+        aria-valuenow="0"
+      >
+        <div class="ledger-bar-fill" id="ledgerBarFill"></div>
+      </div>
+      <div class="ledger-bar-labels">
+        <span>0 kg</span>
+        <span id="dailyBudgetLabel">Daily budget: 11.6 kg (India avg.)</span>
+        <span id="budgetMaxLabel">16 kg</span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" role="tab" aria-selected="true" aria-controls="view-log" id="tab-log" data-view="log">Log today</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="view-history" id="tab-history" data-view="history">History</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="view-insights" id="tab-insights" data-view="insights">AI insights</button>
+    </nav>
+
+    <!-- LOG VIEW -->
+    <section class="view active" id="view-log" role="tabpanel" aria-labelledby="tab-log">
+      <div class="entry-card">
+        <h3>Add an entry</h3>
+        <p class="hint">Pick a category, fill in the detail, and we'll estimate the CO₂e.</p>
+
+        <div class="category-grid" id="categoryGrid" role="group" aria-label="Activity category"></div>
+
+        <div id="dynamicFields"></div>
+
+        <div class="estimate-preview" id="estimatePreview" aria-live="polite"></div>
+
+        <button class="btn" id="addEntryBtn" type="button">Add to today's ledger</button>
+      </div>
+
+      <h2 class="section-title">Today's entries</h2>
+      <div id="logListToday" aria-live="polite"></div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section class="view" id="view-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+      <h2 class="section-title">Last 7 days</h2>
+      <div id="weekChart" style="margin-bottom: 28px;" aria-label="Bar chart of daily CO2e totals for the last 7 days" role="img"></div>
+
+      <h2 class="section-title">All entries</h2>
+      <div id="logListAll" aria-live="polite"></div>
+    </section>
+
+    <!-- INSIGHTS VIEW -->
+    <section class="view" id="view-insights" role="tabpanel" aria-labelledby="tab-insights" hidden>
+      <div class="ai-trigger-row">
+        <p>Claude reads your last 7 days of entries and writes a specific, personal note — not generic eco-tips.</p>
+        <button class="btn" id="generateInsightBtn" type="button">Get my insight</button>
+      </div>
+
+      <div id="insightContainer" aria-live="polite"></div>
+
+      <h2 class="section-title" style="margin-top:8px;">Breakdown by category (7 days)</h2>
+      <div id="categoryBreakdown"></div>
+    </section>
+
+  </main>
+
+  <footer class="note">
+    Estimates use simplified emission factors for India — see <a href="docs/METHODOLOGY.md">methodology</a>. This is a prototype, not a verified carbon audit.
+  </footer>
+
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
