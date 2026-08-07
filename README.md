@@ -2,6 +2,8 @@
 
 A daily carbon footprint tracker that treats your footprint like a personal account — log activities as you go, watch a running total fill up against a daily budget, and get an AI-generated insight that reads your *actual* week and tells you the one thing worth changing.
 
+its also very useful for the people to lower thier carbon emissions.
+
 Built for **Challenge 3: Design a solution that helps individuals understand, track, and reduce their carbon footprint through simple actions and personalized insights.**
 
 ![No build step](https://img.shields.io/badge/build-none%20required-brightgreen)
